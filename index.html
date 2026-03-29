@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #ff758c, #ff7eb3);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Button */
+#btn {
+    padding: 15px 25px;
+    font-size: 20px;
+    background: #ff4081;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+/* Happy Birthday Text */
+h1 {
+    display: none;
+    font-size: 8vw;
+    color: white;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Image Container for overlay text */
+.image-container {
+    position: relative;
+    display: none; /* initially hidden */
+    margin-bottom: 20px;
+}
+
+/* Centered Image */
+#preview {
+    max-width: 50%;
+    border-radius: 50px;
+    display: block;
+}
+
+/* Overlay Text on Image */
+.overlay-text {
+    position: absolute;
+    top: 50%;
+    left: 90%;
+    transform: translate(-50%, -50%);
+    font-size: 4vw;
+    color: yellow;
+    font-weight: bold;
+    text-shadow: 2px 2px 5px black;
+}
+
+/* Snake Emoji */
+.snake {
+    position: absolute;
+    bottom: 0;
+    font-size: 26px;
+    animation: moveSnake linear infinite;
+}
+
+@keyframes moveSnake {
+    0% { transform: translate(-50px, 0); }
+    100% { transform: translate(110vw, -100vh); }
+}
+
+/* Fireworks */
+.firework {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: yellow;
+    animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+    to { transform: translate(var(--x), var(--y)); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Happy Birthday Text -->
+<h1 id="text">🎂 Happy Birthday 🎂</h1>
+
+<!-- Image with overlay text -->
+<div class="image-container" id="imageContainer">
+    <img id="preview" src="chi.png">
+    <div class="overlay-text">ছি</div>
+</div>
+
+<!-- Button -->
+<button id="btn" onclick="start()">এখানে চাপুন 🎉</button>
+
+<!-- Audio -->
+<audio id="song" src="https://www2.cs.uic.edu/~i101/SoundFiles/HappyBirthday.wav"></audio>
+
+<script>
+function start() {
+    // Show text & image container
+    document.getElementById("text").style.display = "block";
+    document.getElementById("imageContainer").style.display = "block";
+
+    // Hide button
+    document.getElementById("btn").style.display = "none";
+
+    // Play song
+    document.getElementById("song").play();
+
+    // Snake Emoji Loop 🐍
+    setInterval(() => {
+        let snake = document.createElement("div");
+        snake.classList.add("snake");
+        snake.innerText = "🐍";
+        snake.style.left = "-50px";
+        snake.style.animationDuration = (Math.random() * 3 + 4) + "s";
+        document.body.appendChild(snake);
+        setTimeout(() => snake.remove(), 7000);
+    }, 800);
+
+    // Heavy Fireworks 🎆
+    setInterval(() => {
+        for (let i = 0; i < 30; i++) {
+            let fw = document.createElement("div");
+            fw.classList.add("firework");
+            fw.style.left = Math.random() * window.innerWidth + "px";
+            fw.style.top = Math.random() * window.innerHeight + "px";
+            let x = (Math.random() - 0.5) * 300 + "px";
+            let y = (Math.random() - 0.5) * 300 + "px";
+            fw.style.setProperty('--x', x);
+            fw.style.setProperty('--y', y);
+            document.body.appendChild(fw);
+            setTimeout(() => fw.remove(), 1000);
+        }
+    }, 500);
+}
+</script>
+
+</body>
+</html>
